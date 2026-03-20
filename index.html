@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <section id="page1" class="screen active" style="opacity: 1;">
+        <div class="hero-container">
+            <div class="video-frame">
+                <video autoplay muted loop id="hero-video">
+                    <source src="assets/videos/landing.mp4" type="video/mp4">
+                </video>
+            </div>
+            
+            <div class="text-content">
+                <p class="subtitle">A friendship where distance doesn't matter.</p>
+                <h1 class="main-title">Happy Birthday</h1>
+                <h2 class="recipient-name"></h2>
+                <p class="tagline">"ANKITA" MY HERMIONE</p>
+            </div>
+
+            <button class="glow-btn" onclick="nextPage(2)">OPEN MY GIFT</button>
+        </div>
+    </section>
+
+     <section id="page2" class="screen" style="display: none; opacity: 0;">
+    <div class="content-wrapper">
+        <h2 class="section-title">The Songs That Reminds Me Of You. <br> <span style="font-size:0.5em; opacity:0.6;">click on them and enjoy the music.</span>   
+        </h2>
+        
+        <div class="music-grid">
+            <div class="music-card" onclick="playSong('song1')">
+                <div class="album-art">
+                    <img src="assets/images/song1.jpeg" alt="made in japan">
+                </div>
+                <div class="song-info">
+                    <h3>Made In Japan</h3>
+                    <p>Buck Owens</p>
+                </div>
+            </div>
+
+            <div class="music-card" onclick="playSong('song2')">
+                <div class="album-art">
+                    <img src="assets/images/song2.jpeg" alt="yellow">
+                </div>
+                <div class="song-info">
+                    <h3>Yellow</h3>
+                    <p>Coldplay</p>
+                </div>
+            </div>
+
+            <div class="music-card" onclick="playSong('song3')">
+                <div class="album-art">
+                    <img src="assets/images/song3.jpeg" alt="HER">
+                </div>
+                <div class="song-info">
+                    <h3>Her</h3>
+                    <p>JVKE</p>
+                </div>
+            </div>
+        </div>
+        
+
+        <button class="glow-btn" onclick="nextPage(3)">VIEW SCRAPBOOK</button>
+    </div>
+</section>
+
+<section id="page3" class="screen" style="display: none; opacity: 0;">
+    <div class="content-wrapper">
+        <h2 class="section-title">Frames of You. <br> <span style="font-size:0.5em; opacity:0.6;">click to read the note. </span> 
+        </h2>
+       
+
+        <div class="scrapbook-grid">
+            <div class="memory-card" onclick="openLetter('The world is better when you are laughing. do not change that ')">
+                <div class="photo-placeholder">
+                    <img src="assets/images/photo1.jpeg" alt="Memory 1">
+                    <div class="card-overlay">
+                        <span> HER LAUGHTER</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card" onclick="openLetter('There are friends, and then there is you. Thanks for being the person who actually stays.')">
+                <div class="photo-placeholder">
+                    <img src="assets/images/photo2.jpeg" alt="Memory 2">
+                    <div class="card-overlay">
+                        <span> HER FRIENDSHIP</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="memory-card" onclick="openLetter('I love the confidence you carry. You are honestly one of the strongest woman I know, and I really admire that.')">
+                <div class="photo-placeholder">
+                    <img src="assets/images/photo3.jpeg" alt="Memory 3">
+                    <div class="card-overlay">
+                        <span> HER STRENGTH</span>
+                    </div>
+                </div>
+            </div>
+         
+    <div class="memory-card" onclick="openLetter('I do not say it enough, but things just feel a lot more manageable when you are around. You have this way of making everything better without even trying.')">
+        <div class="photo-placeholder">
+            <img src="assets/images/photo4.jpeg" alt="Memory 4">
+            <div class="card-overlay"><span>HER PRESENCE</span></div>
+        </div>
+    </div>
+</div>
+            
+        </div>
+
+        <div id="letter-modal" class="modal" onclick="closeLetter()">
+            <div class="modal-content">
+                <p id="letter-text"></p>
+                <span class="close-hint">Click anywhere to close</span>
+            </div>
+        </div>
+
+        <button class="glow-btn" onclick="nextPage(4)">THE FINAL SURPRISE</button>
+
+     </section>
+     
+        <section id="page4" class="screen" style="display: none; opacity: 0;">
+    <div class="letter-box">
+        <p class="letter-quote">"TO HERMIONE FROM MY HARRY"</p>
+        
+        <div id="typewriter-text"></div>
+
+        <div id="final-signature" style="opacity: 0; transition: opacity 2s;">
+            
+            <h3 class="wizard-name">  KARTIK-Always by your side</h3>
+            <button class="restart-btn" onclick="location.reload()">Back to Start</button>
+        </div>
+    </div>
+</section> 
+
+
+
+    </div>
+
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

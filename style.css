@@ -1,0 +1,401 @@
+/* 1. Reset Everything */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Caveat:wght@400;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: #2a0a0a;
+    overflow: hidden; /* No scrollbars */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. The Main App Wrapper */
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* This centers the whole App on the screen */
+#app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* This centers the content INSIDE the page */
+.screen {
+    display: flex;
+    flex-direction: column; /* Stacks Video -> Text -> Button */
+    justify-content: center;
+    align-items: center;    /* THE KEY: Centers everything horizontally */
+    text-align: center;
+    width: 100%;
+    max-width: 800px;       /* Keeps content from stretching too wide */
+    margin: 0 auto;         /* Force horizontal centering */
+}
+
+.video-frame {
+    width: 480px; 
+    height: 270px; /* Adjust this to 640px if your video is vertical/portrait */
+    max-width: 90vw;
+    margin: 0 auto 30px auto; 
+    border: 1.5px solid rgba(255, 243, 224, 0.6);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+    background: #000; /* Black background while video loads */
+}
+
+#hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This is the most important line for a perfect fit */
+}
+
+/* 5. Text Styling */
+.text-content {
+    color: #fff3e0;
+    margin-bottom: 40px;
+}
+
+.main-title {
+    font-size: 4.5rem; /* Big impact */
+    font-family: 'Georgia', serif;
+    margin: 15px 0;
+}
+
+/* 6. The Glow Button - FIXED GLOW */
+.glow-btn {
+    background: transparent;
+    border: 1.5px solid #fff3e0;
+    color: #fff3e0;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    outline: none;
+}
+
+/* Hover effect with massive glow */
+.glow-btn:hover {
+    background: #fff3e0;
+    color: #2a0a0a;
+    box-shadow: 0 0 40px #fff3e0, 0 0 10px #fff3e0; /* Double shadow for intensity */
+    transform: translateY(-5px); /* Slight lift */
+}
+
+/* 7. Heart styling (Keep this at the bottom) */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    color: #ff4d4d;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Music Page Styling */
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.section-title {
+    color: #fff3e0;
+    font-family: 'Georgia', serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.music-grid {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.music-card {
+    background: rgba(255, 243, 224, 0.03);
+    border: 1px solid rgba(255, 243, 224, 0.2);
+    padding: 20px;
+    width: 220px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.music-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: rgba(255, 243, 224, 0.1);
+    border-color: #fff3e0;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.album-art {
+    width: 100%;
+    aspect-ratio: 1/1;
+    background: #1a0505;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.song-info h3 {
+    color: #fff3e0;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.song-info p {
+    color: rgba(255, 243, 224, 0.6);
+    font-size: 0.9rem;
+}
+
+
+.scrapbook-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px; /* More space between photos looks cleaner */
+    max-width: 1200px; /* Wider container */
+    margin: 40px auto;
+}
+
+.memory-card {
+    width: 100%; 
+    height: 400px; /* Taller cards for a bigger "impact" */
+    cursor: pointer;
+    position: relative;
+}
+
+
+.scrapbook-grid {
+    display: grid;
+    /* This creates 3 columns that adjust automatically */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    max-width: 1000px; /* Widened slightly for 6 images */
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Make sure the images don't look squashed */
+.memory-card {
+    width: 100%; /* Let the grid decide the width */
+    height: 300px; /* Fixed height keeps it neat */
+    cursor: pointer;
+    position: relative;
+}
+
+/* Scrapbook Grid Layout */
+.scrapbook-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 40px 0;
+}
+
+.memory-card {
+    width: 250px;
+    height: 350px;
+    cursor: pointer;
+    position: relative;
+}
+
+.photo-placeholder {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 243, 224, 0.05);
+    border: 1px solid rgba(255, 243, 224, 0.2);
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(42, 10, 10, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.memory-card:hover .card-overlay { opacity: 1; }
+.memory-card:hover img { transform: scale(1.1); filter: blur(3px); }
+
+.card-overlay span {
+    color: #fff3e0;
+    letter-spacing: 4px;
+    font-weight: bold;
+    border-top: 1px solid #fff3e0;
+    border-bottom: 1px solid #fff3e0;
+    padding: 10px 0;
+}
+
+/* The Letter Popup (Modal) */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: rgba(255, 243, 224, 0.05);
+    padding: 40px;
+    border: 1px solid #fff3e0;
+    max-width: 500px;
+    text-align: center;
+    color: #fff3e0;
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    animation: modalFadeIn 0.5s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-hint {
+    display: block;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(255, 243, 224, 0.5);
+}
+
+
+.letter-box {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.05); /* Soft transparent white */
+    backdrop-filter: blur(15px); /* Strong blur for premium feel */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 243, 224, 0.2);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    color: #fff3e0;
+    position: relative;
+    overflow: hidden;
+}
+
+#typewriter-text {
+
+    font-family: 'Dancing Script', cursive; /* Beautiful handwriting font */
+
+    font-size: 1.6rem; /* Handwriting needs to be a bit larger */
+
+    line-height: 1.6;
+
+    letter-spacing: 0.5px;
+
+    color: #fff3e0;
+
+    text-shadow: 0 0 10px rgba(255, 243, 224, 0.3); /* Soft magical glow */
+
+    max-height: 60vh;    /* This stops the text from going off the screen */
+    overflow-y: auto;   /* This forces the scrollbar to appear */
+    padding-right: 15px; /* Keeps the text from hitting the scrollbar */
+
+}
+
+
+
+.letter-quote {
+
+    font-family: 'Georgia', serif;
+
+    font-style: italic;
+
+    font-size: 0.9rem;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    opacity: 0.5;
+
+    margin-bottom: 40px;
+
+    text-align: center;
+
+
+
+   
+
+}
+
+
+
+#final-signature {
+
+    margin-top: 40px;
+
+    text-align: right;
+
+    font-family: 'Dancing Script', cursive;
+
+}
+
+
+
+.wizard-name {
+
+    font-size: 2.2rem;
+
+    margin-top: 5px;
+
+    color: #ffcc80; /* Slightly more golden for the signature */
+
+}
+
+#typewriter-text::-webkit-scrollbar {
+    width: 8px;
+}
+#typewriter-text::-webkit-scrollbar-thumb {
+    background: #ffcc80; 
+    border-radius: 10px;
+}
