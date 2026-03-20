@@ -159,7 +159,7 @@ function playSong(songId) {
 
     // 2. This line builds the file path automatically
     // It takes 'song1' from your HTML and turns it into 'assets/music/song1.mp3'
-    currentAudio = new Audio('assets/music/' + songId + '.mp3');
+    currentAudio = new Audio('music/' + songId + '.mp3');
 
     // 3. Play the music
     currentAudio.play().catch(error => {
